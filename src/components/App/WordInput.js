@@ -1,22 +1,27 @@
-import { useState } from 'react';
 import { PreviousGuesses } from './PreviousGuesses.js';
 
-export const Wordinput = () => {
-  const [value, setValue] = useState('');
-  const [previousGuessList, setPreviousGuessList] = useState([]);
+export const Wordinput = ({
+  value,
+  setValue,
+  previousGuessList,
+  setPreviousGuessList,
+  guessCount,
+  setGuessCount,
+}) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const word_out = value.toUpperCase();
-    setPreviousGuessList([
+    const updatedList = [
       ...previousGuessList,
       {
         id: crypto.randomUUID(),
-        guess: value,
+        guess: word_out,
       },
-    ]);
-    console.log(word_out);
-    console.log('PreviousGuesses: ',previousGuessList)
+    ];
+    setPreviousGuessList(updatedList);
+    console.log('PreviousGuesses: ', updatedList);
     setValue('');
+    setGuessCount(guessCount + 1);
   };
 
   const handleCharacterCount = (e) => {
