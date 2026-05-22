@@ -1,12 +1,13 @@
-import { GuessRow } from './GuessRow';
+import { range } from '../../utils';
 
-export const Guess = ({ theWord, guessCount }) => {
-  const theWords = Array.from(theWord);
-  const latestWord = theWords[guessCount - 1];
-
+export const Guess = ({ previousGuessList }) => {
   return (
     <p className="guess">
-      {latestWord && <GuessRow word={latestWord} />}
+      {range(5).map((num) => (
+        <span className="cell" key={num}>
+          {previousGuessList ? previousGuessList[num] : undefined}
+        </span>
+      ))}
     </p>
   );
 };

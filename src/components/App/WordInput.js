@@ -1,4 +1,3 @@
-import { PreviousGuesses } from './PreviousGuesses.js';
 
 export const Wordinput = ({
   value,
@@ -7,25 +6,31 @@ export const Wordinput = ({
   setPreviousGuessList,
   guessCount,
   setGuessCount,
+  handleSubmitGuess
 }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    const word_out = value.toUpperCase();
-    const updatedList = [
-      ...previousGuessList,
-      {
-        id: crypto.randomUUID(),
-        guess: word_out,
-      },
-    ];
-    setPreviousGuessList(updatedList);
-    console.log('PreviousGuesses: ', updatedList);
+    // const word_out = value.toUpperCase();
+    // const updatedList = [
+    //   ...previousGuessList,
+    //   {
+    //     id: crypto.randomUUID(),
+    //     guess: word_out,
+    //   },
+    // ];
+    // handleSubmitGuess(word_out);
+    // setPreviousGuessList(updatedList);
+    // console.log('PreviousGuesses: ', updatedList);
     setValue('');
     setGuessCount(guessCount + 1);
   };
 
   const handleCharacterCount = (e) => {
-    setValue(e.target.value.slice(0, 5));
+    const filtered = e.target.value
+      .slice(0, 5)
+      .replace(/[^a-zA-Z\s]/g, '') // strip anything that isn't a letter or space
+      .toUpperCase();
+    setValue(filtered);
   };
 
   return (
@@ -33,6 +38,7 @@ export const Wordinput = ({
       <form className="guess-input-wrapper" onSubmit={handleSubmit}>
         <label htmlFor="guess-input">Enter guess:</label>
         <input
+          required
           id="guess-input"
           type="text"
           value={value}
@@ -40,7 +46,6 @@ export const Wordinput = ({
           onChange={handleCharacterCount}
         />
       </form>
-      <PreviousGuesses previousGuessList={previousGuessList} />
     </>
   );
 };
