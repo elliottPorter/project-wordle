@@ -1,6 +1,5 @@
 import Game from '../Game';
 import Header from '../Header';
-import { Wordinput } from './WordInput';
 
 function App() {
   return (
